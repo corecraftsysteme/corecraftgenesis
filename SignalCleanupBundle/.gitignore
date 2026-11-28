@@ -1,0 +1,10 @@
+logs/*
+output/*
+
+!logs/.gitkeep
+!output/.gitkeep
+
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
