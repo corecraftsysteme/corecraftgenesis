@@ -7,3 +7,14 @@ performance-accessibility-audit.json
 seo-metadata-audit.json
 live-seo-audit.json
 *.bak
+
+# Security and node data
+networkFiles/keys/
+Node-*/data/
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+.env
+.env.*

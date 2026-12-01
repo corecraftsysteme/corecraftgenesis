@@ -1,0 +1,409 @@
+warning: in the working copy of 'New-TechArticleIndexes (2).ps1', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/New-TechArticleIndexes.ps1 b/New-TechArticleIndexes (2).ps1[m
+[1mindex e69de29..e010a96 100644[m
+[1m--- a/New-TechArticleIndexes.ps1[m
+[1m+++ b/New-TechArticleIndexes (2).ps1[m	
+[36m@@ -0,0 +1,403 @@[m
+[32m+[m[32mSet-StrictMode -Version Latest[m
+[32m+[m[32m$ErrorActionPreference = "Stop"[m
+[32m+[m
+[32m+[m[32m$ProjectRoot = (Get-Location).Path[m
+[32m+[m[32m$BlogRoot = Join-Path $ProjectRoot "blog"[m
+[32m+[m
+[32m+[m[32mif (-not (Test-Path -LiteralPath $BlogRoot -PathType Container)) {[m
+[32m+[m[32m    throw "Blog-Verzeichnis nicht gefunden: $BlogRoot"[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m$Articles = @([m
+[32m+[m[32m    @{ No="001"; Dir="tech01-mainchain-audio-core-engine"; Title="Mainchain Audio Core Engine"; Category="ENGINEERING"; Summary="Der modulare DSP-Kern fuer deterministische Mainchain-Sessions, samplegenaue Verarbeitung und reproduzierbare Audiosignalwege." },[m
+[32m+[m[32m    @{ No="002"; Dir="tech02-chain2025-qbft-genesis-mainchain"; Title="Chain2025: QBFT Genesis & Mainchain"; Category="BLOCKCHAIN"; Summary="Genesis-Konfiguration, vier Validatoren und die deterministische Grundlage einer privaten QBFT-Mainchain." },[m
+[32m+[m
+[32m+[m[32m    @{ No="003"; Dir="tech03-deterministic-io-layer"; Title="Deterministic IO Layer"; Category="P0"; Summary="Definierte Ein- und Ausgabepfade als stabile Grenze zwischen externen Signalen und der EngineCore Runtime." },[m
+[32m+[m[32m    @{ No="004"; Dir="tech04-dsp-framecore"; Title="DSP FrameCore"; Category="P1"; Summary="Framebasierte Signalverarbeitung, kontrollierte Ausfuehrung und reproduzierbare DSP-Zustaende." },[m
+[32m+[m[32m    @{ No="005"; Dir="tech05-routing-layer"; Title="Routing Layer"; Category="P2"; Summary="Deterministische Signalpfade, Modulverbindungen und kontrolliertes Routing innerhalb der Audio Engine." },[m
+[32m+[m[32m    @{ No="006"; Dir="tech06-mainchain-engine"; Title="Mainchain Engine"; Category="P3"; Summary="Die zentrale Ausfuehrungsebene fuer DSP-Module, Signalfluss und Mainchain-Sessions." },[m
+[32m+[m[32m    @{ No="007"; Dir="tech07-audit-layer"; Title="Audit Layer"; Category="P4"; Summary="Nachvollziehbare Pruefpfade, technische Ereignisse und reproduzierbare Audit-Zustaende." },[m
+[32m+[m[32m    @{ No="008"; Dir="tech08-audio-state-snapshots"; Title="Audio State Snapshots"; Category="P5"; Summary="Definierte Momentaufnahmen fuer Wiederherstellung, Vergleich und technische Validierung." },[m
+[32m+[m[32m    @{ No="009"; Dir="tech09-governance-layer"; Title="Governance Layer"; Category="P6"; Summary="Regeln, Freigaben und kontrollierte Aenderungen innerhalb der EngineCore Architektur." },[m
+[32m+[m[32m    @{ No="010"; Dir="tech10-audio-state-recovery"; Title="Audio State Recovery"; Category="P7"; Summary="Wiederherstellung konsistenter Audiozustaende nach Fehlern oder kontrollierten Neustarts." },[m
+[32m+[m[32m    @{ No="011"; Dir="tech11-audio-state-governance"; Title="Audio State Governance"; Category="P8"; Summary="Richtlinien und Regeln fuer Verwaltung, Freigabe und Aenderung von Audiozustaenden." },[m
+[32m+[m[32m    @{ No="012"; Dir="tech12-audio-state-distribution"; Title="Audio State Distribution"; Category="P9"; Summary="Kontrollierte Verteilung definierter Audiozustaende ueber mehrere technische Einheiten." },[m
+[32m+[m[32m    @{ No="013"; Dir="tech13-audio-state-exchange"; Title="Audio State Exchange"; Category="P10"; Summary="Strukturierter Austausch von Zustandsdaten zwischen kompatiblen EngineCore Komponenten." },[m
+[32m+[m[32m    @{ No="014"; Dir="tech14-audio-state-transport-a"; Title="Audio State Transport A"; Category="P11"; Summary="Primaerer Transportpfad fuer stabile und nachvollziehbare Audiozustandsuebertragung." },[m
+[32m+[m[32m    @{ No="015"; Dir="tech15-audio-state-transport-b"; Title="Audio State Transport B"; Category="P12"; Summary="Ergaenzender Transportpfad fuer Redundanz, Trennung und kontrollierte Zustandsuebertragung." },[m
+[32m+[m[32m    @{ No="016"; Dir="tech16-audio-state-monitoring"; Title="Audio State Monitoring"; Category="P13"; Summary="Laufende Beobachtung relevanter Zustaende, Signale und technischer Abweichungen." },[m
+[32m+[m[32m    @{ No="017"; Dir="tech17-audio-state-analytics"; Title="Audio State Analytics"; Category="P14"; Summary="Technische Analyse von Zustandsdaten, Laufzeitmustern und reproduzierbaren Messwerten." },[m
+[32m+[m[32m    @{ No="018"; Dir="tech18-audio-state-archiving"; Title="Audio State Archiving"; Category="P15"; Summary="Langfristige strukturierte Ablage pruefbarer Audio- und Systemzustaende." },[m
+[32m+[m[32m    @{ No="019"; Dir="tech19-audio-state-security"; Title="Audio State Security"; Category="P16"; Summary="Schutz von Zustandsdaten, Zugriffspfaden und sicherheitsrelevanten EngineCore Komponenten." },[m
+[32m+[m[32m    @{ No="020"; Dir="tech20-audio-state-compliance"; Title="Audio State Compliance"; Category="P17"; Summary="Pruefbare Regeln und dokumentierte Kontrollen fuer technische und organisatorische Vorgaben." },[m
+[32m+[m[32m    @{ No="021"; Dir="tech21-audio-state-orchestration"; Title="Audio State Orchestration"; Category="P18"; Summary="Koordination verteilter Prozesse, Module und Zustandswechsel innerhalb der Runtime." },[m
+[32m+[m[32m    @{ No="022"; Dir="tech22-audio-state-scaling"; Title="Audio State Scaling"; Category="P19"; Summary="Kontrollierte Erweiterung von Verarbeitung, Instanzen und verteilten Audioressourcen." },[m
+[32m+[m[32m    @{ No="023"; Dir="tech23-audio-state-failover"; Title="Audio State Failover"; Category="P20"; Summary="Definierte Umschaltung auf Ersatzpfade bei Ausfaellen kritischer Komponenten." },[m
+[32m+[m[32m    @{ No="024"; Dir="tech24-audio-state-diagnostics"; Title="Audio State Diagnostics"; Category="P21"; Summary="Systematische Fehlererkennung, Zustandsanalyse und technische Diagnoseinformationen." },[m
+[32m+[m[32m    @{ No="025"; Dir="tech25-audio-state-simulation"; Title="Audio State Simulation"; Category="P22"; Summary="Reproduzierbare Testszenarien fuer Zustaende, Fehlerfaelle und geplante Systemaenderungen." },[m
+[32m+[m[32m    @{ No="026"; Dir="tech26-audio-state-benchmarking"; Title="Audio State Benchmarking"; Category="P23"; Summary="Vergleichbare Messungen fuer Laufzeit, Stabilitaet und technische Belastbarkeit." },[m
+[32m+[m[32m    @{ No="027"; Dir="tech27-audio-state-tooling"; Title="Audio State Tooling"; Category="P24"; Summary="Werkzeuge fuer Entwicklung, Validierung, Diagnose und kontrollierte Betriebsablaeufe." },[m
+[32m+[m[32m    @{ No="028"; Dir="tech28-audio-state-portal"; Title="Audio State Portal"; Category="P25"; Summary="Zentraler Zugang zu Statusinformationen, Dokumentation und technischen Ressourcen." },[m
+[32m+[m[32m    @{ No="029"; Dir="tech29-cluster-layer"; Title="Cluster Layer"; Category="P26"; Summary="Koordination mehrerer EngineCore Instanzen fuer Verteilung, Redundanz und Skalierung." }[m
+[32m+[m[32m)[m
+[32m+[m
+[32m+[m[32m$Template = @"[m
+[32m+[m[32m<!DOCTYPE html>[m
+[32m+[m[32m<html lang="de">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="UTF-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+[32m+[m
+[32m+[m[32m    <title>TECH-{{NO}} - {{TITLE}} | CoreCraft Genesis</title>[m
+[32m+[m
+[32m+[m[32m    <meta[m
+[32m+[m[32m        name="description"[m
+[32m+[m[32m        content="{{SUMMARY}}"[m
+[32m+[m[32m    >[m
+[32m+[m
+[32m+[m[32m    <link[m
+[32m+[m[32m        rel="canonical"[m
+[32m+[m[32m        href="https://corecraftgenesis.ch/blog/{{DIR}}/"[m
+[32m+[m[32m    >[m
+[32m+[m
+[32m+[m[32m    <style>[m
+[32m+[m[32m        :root {[m
+[32m+[m[32m            --bg: #05070a;[m
+[32m+[m[32m            --surface: #0a0f16;[m
+[32m+[m[32m            --text: #f4f7fb;[m
+[32m+[m[32m            --muted: #95a2b3;[m
+[32m+[m[32m            --blue: #4ea1ff;[m
+[32m+[m[32m            --green: #57d38c;[m
+[32m+[m[32m            --line: #1d2a38;[m
+[32m+[m[32m            --max-width: 900px;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        * {[m
+[32m+[m[32m            box-sizing: border-box;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        html {[m
+[32m+[m[32m            scroll-behavior: smooth;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        body {[m
+[32m+[m[32m            margin: 0;[m
+[32m+[m[32m            overflow-x: hidden;[m
+[32m+[m[32m            font-family:[m
+[32m+[m[32m                Inter,[m
+[32m+[m[32m                system-ui,[m
+[32m+[m[32m                -apple-system,[m
+[32m+[m[32m                BlinkMacSystemFont,[m
+[32m+[m[32m                "Segoe UI",[m
+[32m+[m[32m                sans-serif;[m
+[32m+[m[32m            background: var(--bg);[m
+[32m+[m[32m            color: var(--text);[m
+[32m+[m[32m            line-height: 1.75;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .container {[m
+[32m+[m[32m            width: min(90%, var(--max-width));[m
+[32m+[m[32m            margin: 0 auto;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        header {[m
+[32m+[m[32m            border-bottom: 1px solid var(--line);[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .header-row {[m
+[32m+[m[32m            min-height: 72px;[m
+[32m+[m[32m            display: flex;[m
+[32m+[m[32m            align-items: center;[m
+[32m+[m[32m            justify-content: space-between;[m
+[32m+[m[32m            gap: 24px;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .brand {[m
+[32m+[m[32m            color: var(--text);[m
+[32m+[m[32m            text-decoration: none;[m
+[32m+[m[32m            font-weight: 750;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .brand span,[m
+[32m+[m[32m        .label {[m
+[32m+[m[32m            color: var(--blue);[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .nav-links {[m
+[32m+[m[32m            display: flex;[m
+[32m+[m[32m            flex-wrap: wrap;[m
+[32m+[m[32m            gap: 18px;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .nav-links a {[m
+[32m+[m[32m            color: var(--muted);[m
+[32m+[m[32m            text-decoration: none;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .nav-links a:hover,[m
+[32m+[m[32m        .nav-links a:focus-visible {[m
+[32m+[m[32m            color: var(--text);[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        main {[m
+[32m+[m[32m            padding: 100px 0;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .label {[m
+[32m+[m[32m            text-transform: uppercase;[m
+[32m+[m[32m            letter-spacing: .14em;[m
+[32m+[m[32m            font-size: .8rem;[m
+[32m+[m[32m            font-weight: 750;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        h1 {[m
+[32m+[m[32m            max-width: 850px;[m
+[32m+[m[32m            margin: 20px 0 26px;[m
+[32m+[m[32m            font-size: clamp(2.5rem, 7vw, 5rem);[m
+[32m+[m[32m            line-height: 1.05;[m
+[32m+[m[32m            letter-spacing: -.045em;[m
+[32m+[m[32m            overflow-wrap: anywhere;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .lead {[m
+[32m+[m[32m            max-width: 760px;[m
+[32m+[m[32m            color: var(--muted);[m
+[32m+[m[32m            font-size: 1.15rem;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .status {[m
+[32m+[m[32m            max-width: 800px;[m
+[32m+[m[32m            margin-top: 42px;[m
+[32m+[m[32m            padding: 24px;[m
+[32m+[m[32m            border: 1px solid var(--line);[m
+[32m+[m[32m            border-radius: 12px;[m
+[32m+[m[32m            background: var(--surface);[m
+[32m+[m[32m            color: var(--muted);[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .status strong {[m
+[32m+[m[32m            color: var(--green);[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .actions {[m
+[32m+[m[32m            display: flex;[m
+[32m+[m[32m            flex-wrap: wrap;[m
+[32m+[m[32m            gap: 14px;[m
+[32m+[m[32m            margin-top: 34px;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .button {[m
+[32m+[m[32m            display: inline-block;[m
+[32m+[m[32m            padding: 11px 17px;[m
+[32m+[m[32m            border: 1px solid var(--line);[m
+[32m+[m[32m            border-radius: 8px;[m
+[32m+[m[32m            color: var(--text);[m
+[32m+[m[32m            text-decoration: none;[m
+[32m+[m[32m            font-weight: 700;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        .button-primary {[m
+[32m+[m[32m            border-color: transparent;[m
+[32m+[m[32m            background: var(--blue);[m
+[32m+[m[32m            color: #001326;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        a:focus-visible {[m
+[32m+[m[32m            outline: 3px solid var(--blue);[m
+[32m+[m[32m            outline-offset: 4px;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        footer {[m
+[32m+[m[32m            padding: 36px 0;[m
+[32m+[m[32m            border-top: 1px solid var(--line);[m
+[32m+[m[32m            color: var(--muted);[m
+[32m+[m[32m            font-size: .92rem;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        @media (max-width: 640px) {[m
+[32m+[m[32m            main {[m
+[32m+[m[32m                padding: 68px 0;[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m            .header-row {[m
+[32m+[m[32m                align-items: flex-start;[m
+[32m+[m[32m                flex-direction: column;[m
+[32m+[m[32m                padding: 18px 0;[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        @media (prefers-reduced-motion: reduce) {[m
+[32m+[m[32m            html {[m
+[32m+[m[32m                scroll-behavior: auto;[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m    </style>[m
+[32m+[m[32m</head>[m
+[32m+[m
+[32m+[m[32m<body>[m
+[32m+[m
+[32m+[m[32m<header>[m
+[32m+[m[32m    <div class="container header-row">[m
+[32m+[m
+[32m+[m[32m        <a class="brand" href="/">[m
+[32m+[m[32m            CoreCraft <span>Genesis</span>[m
+[32m+[m[32m        </a>[m
+[32m+[m
+[32m+[m[32m        <nav class="nav-links" aria-label="Hauptnavigation">[m
+[32m+[m[32m            <a href="/blog/">Blog</a>[m
+[32m+[m[32m            <a href="/docs/">Dokumentation</a>[m
+[32m+[m[32m            <a href="/products/">Produkte</a>[m
+[32m+[m[32m            <a href="/support/">Support</a>[m
+[32m+[m[32m        </nav>[m
+[32m+[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m</header>[m
+[32m+[m
+[32m+[m[32m<main>[m
+[32m+[m[32m    <article class="container">[m
+[32m+[m
+[32m+[m[32m        <div class="label">[m
+[32m+[m[32m            TECH-{{NO}} · {{CATEGORY}}[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <h1>[m
+[32m+[m[32m            {{TITLE}}[m
+[32m+[m[32m        </h1>[m
+[32m+[m
+[32m+[m[32m        <p class="lead">[m
+[32m+[m[32m            {{SUMMARY}}[m
+[32m+[m[32m        </p>[m
+[32m+[m
+[32m+[m[32m        <div class="status">[m
+[32m+[m[32m            <strong>Technical Series:</strong>[m
+[32m+[m[32m            Dieser Beitrag ist Bestandteil der fortlaufenden[m
+[32m+[m[32m            CoreCraft Genesis TECH-Serie.[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="actions">[m
+[32m+[m
+[32m+[m[32m            <a[m
+[32m+[m[32m                class="button button-primary"[m
+[32m+[m[32m                href="/blog/"[m
+[32m+[m[32m            >[m
+[32m+[m[32m                Alle Veröffentlichungen[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <a[m
+[32m+[m[32m                class="button"[m
+[32m+[m[32m                href="/docs/"[m
+[32m+[m[32m            >[m
+[32m+[m[32m                Dokumentation[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m    </article>[m
+[32m+[m[32m</main>[m
+[32m+[m
+[32m+[m[32m<footer>[m
+[32m+[m[32m    <div class="container">[m
+[32m+[m[32m        © 2026 CoreCraft Genesis[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m</footer>[m
+[32m+[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[32m+[m[32m"@[m
+[32m+[m
+[32m+[m[32m$Created = 0[m
+[32m+[m[32m$Skipped = 0[m
+[32m+[m
+[32m+[m[32mforeach ($Article in $Articles) {[m
+[32m+[m
+[32m+[m[32m    $Directory = Join-Path $BlogRoot $Article.Dir[m
+[32m+[m[32m    $Index = Join-Path $Directory "index.html"[m
+[32m+[m
+[32m+[m[32m    New-Item `[m
+[32m+[m[32m        -ItemType Directory `[m
+[32m+[m[32m        -Path $Directory `[m
+[32m+[m[32m        -Force |[m
+[32m+[m[32m        Out-Null[m
+[32m+[m
+[32m+[m[32m    if ([m
+[32m+[m[32m        (Test-Path -LiteralPath $Index) -and[m
+[32m+[m[32m        ((Get-Item -LiteralPath $Index).Length -gt 0)[m
+[32m+[m[32m    ) {[m
+[32m+[m[32m        Write-Host `[m
+[32m+[m[32m            "SKIP   $($Article.No)  $Index" `[m
+[32m+[m[32m            -ForegroundColor Yellow[m
+[32m+[m
+[32m+[m[32m        $Skipped++[m
+[32m+[m[32m        continue[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    $Html = $Template[m
+[32m+[m
+[32m+[m[32m    foreach ($Key in @([m
+[32m+[m[32m        "NO",[m
+[32m+[m[32m        "DIR",[m
+[32m+[m[32m        "TITLE",[m
+[32m+[m[32m        "CATEGORY",[m
+[32m+[m[32m        "SUMMARY"[m
+[32m+[m[32m    )) {[m
+[32m+[m[32m        $Html = $Html.Replace([m
+[32m+[m[32m            "{{$Key}}",[m
+[32m+[m[32m            [string]$Article[$Key][m
+[32m+[m[32m        )[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    Set-Content `[m
+[32m+[m[32m        -LiteralPath $Index `[m
+[32m+[m[32m        -Value $Html `[m
+[32m+[m[32m        -Encoding utf8NoBOM[m
+[32m+[m
+[32m+[m[32m    Write-Host `[m
+[32m+[m[32m        "CREATE $($Article.No)  $Index" `[m
+[32m+[m[32m        -ForegroundColor Green[m
+[32m+[m
+[32m+[m[32m    $Created++[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mWrite-Host "`n=== TECH GENERATOR RESULT ===" -ForegroundColor Cyan[m
+[32m+[m[32mWrite-Host "Created : $Created"[m
+[32m+[m[32mWrite-Host "Skipped : $Skipped"[m
+[32m+[m
+[32m+[m[32m$Files = Get-ChildItem `[m
+[32m+[m[32m    -LiteralPath $BlogRoot `[m
+[32m+[m[32m    -Filter "index.html" `[m
+[32m+[m[32m    -File `[m
+[32m+[m[32m    -Recurse |[m
+[32m+[m[32m    Where-Object {[m
+[32m+[m[32m        $_.Directory.Name -like "tech*"[m
+[32m+[m[32m    } |[m
+[32m+[m[32m    Sort-Object FullName[m
+[32m+[m
+[32m+[m[32mWrite-Host "`nGefundene TECH index.html: $($Files.Count)"[m
+[32m+[m
+[32m+[m[32m$Files |[m
+[32m+[m[32m    Select-Object FullName, Length[m
+[32m+[m
+[32m+[m[32m$Expected = $Articles.Count[m
+[32m+[m
+[32m+[m[32mif ($Files.Count -ne $Expected) {[m
+[32m+[m[32m    throw "VALIDIERUNG FEHLGESCHLAGEN: Erwartet $Expected TECH-Dateien, gefunden $($Files.Count)."[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m$EmptyFiles = @([m
+[32m+[m[32m    $Files |[m
+[32m+[m[32m        Where-Object {[m
+[32m+[m[32m            $_.Length -eq 0[m
+[32m+[m[32m        }[m
+[32m+[m[32m)[m
+[32m+[m
+[32m+[m[32mif ($EmptyFiles.Count -gt 0) {[m
+[32m+[m
+[32m+[m[32m    $EmptyFiles |[m
+[32m+[m[32m        Select-Object FullName[m
+[32m+[m
+[32m+[m[32m    throw "VALIDIERUNG FEHLGESCHLAGEN: Es existieren leere TECH-Dateien."[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mWrite-Host "`nVALIDIERUNG: PASS" -ForegroundColor Green[m
+[32m+[m[32mWrite-Host "TECH-001 bis TECH-029 sind vorhanden." -ForegroundColor Green[m
+[32m+[m[32mWrite-Host "Bestehende befuellte index.html-Dateien wurden nicht ueberschrieben." -ForegroundColor DarkGray[m

@@ -1,0 +1,5 @@
+Timestamp;Network;TXID;HTTPStatus;Result;Response;CurlExitCode;API
+2026-11-27T05:06:08+01:00;Mainnet;4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef;404;NOT FOUND;Transaction not found;0;https://blockstream.info/api/tx/4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef
+2026-11-27T05:06:08+01:00;Testnet;4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef;404;NOT FOUND;Transaction not found;0;https://blockstream.info/testnet/api/tx/4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef
+2026-11-27T05:06:09+01:00;Testnet4;4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef;404;NOT FOUND;Transaction not found;0;https://mempool.space/testnet4/api/tx/4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef
+2026-11-27T05:06:10+01:00;Signet;4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef;404;NOT FOUND;Transaction not found;0;https://mempool.space/signet/api/tx/4dc59891fad26b8b01b923be807f34f040bd885f1c50be64c3235f81846a88ef
