@@ -78,4 +78,9 @@ test.describe('CoreCraft Genesis - Account Downloads Acceptance', () => {
     ];
 
     for (const heading of headings) {
- 
+      await expect(
+        page.locator('h2', { hasText: heading })
+      ).toBeVisible();
+    }
+  });
+});
