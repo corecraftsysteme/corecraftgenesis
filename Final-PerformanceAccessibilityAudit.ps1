@@ -68,7 +68,12 @@ function Test-ExcludedRelativePath {
     param([Parameter(Mandatory)][string]$RelativePath)
 
     $Normalized = $RelativePath.Replace("/", "\")
+    # Nicht produktive Wiederherstellungsdateien ausschliessen.
+    if ($Normalized -match '(?i)_RECOVERED\.html$') {
+        return $true
+    }
     $ExcludedPrefixes = @(
+        "corecraftgenesis.ch\",
         ".git\",
         ".github\",
         ".vscode\",
