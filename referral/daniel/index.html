@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Portfolio von Daniel Enrique Aecherli – Technical Systems, Digital Infrastructure, Software Engineering und technische Dokumentation."
+  >
+
+  <meta name="theme-color" content="#123456">
+
+  <title>Daniel Enrique Aecherli | Technical Portfolio</title>
+
+  <style>
+    :root {
+      /* CoreCraft Genesis CI */
+      --primary: #123456;
+      --secondary: #789ABC;
+      --accent: #DEF012;
+
+      --background: #F5F5F5;
+      --surface: #FFFFFF;
+      --surface-hover: #F8F8F8;
+
+      --text: #111111;
+      --text-secondary: #666666;
+
+      --border: #D9D9D9;
+      --border-strong: #789ABC;
+
+      --max-width: 1240px;
+      --header-height: 72px;
+
+      --font:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      --mono:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        Menlo,
+        monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+
+      font-family: var(--font);
+      color: var(--text);
+      line-height: 1.6;
+
+      background:
+        radial-gradient(
+          circle at 80% 0%,
+          rgba(120, 154, 188, .16),
+          transparent 30%
+        ),
+        var(--background);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+
+    /* SKIP LINK */
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+
+      padding: 10px 14px;
+
+      border-radius: 6px;
+
+      background: var(--primary);
+      color: #FFFFFF;
+
+      font-weight: 700;
+
+      transform: translateY(-200%);
+
+      transition: transform .15s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    html {
+      scroll-padding-top: calc(var(--header-height) + 20px);
+    }
+
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      min-height: var(--header-height);
+
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      min-height: var(--header-height);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+
+      border-radius: 50%;
+
+      background: var(--accent);
+
+      box-shadow:
+        0 0 0 5px rgba(222, 240, 18, .16);
+    }
+
+    .brand strong {
+      display: block;
+
+      color: var(--primary);
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+
+    .brand small {
+      display: block;
+
+      color: var(--text-secondary);
+      font-size: .74rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      gap: 20px;
+    }
+
+    .site-nav a {
+      color: var(--text-secondary);
+
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--primary);
+    }
+
+
+    /* HERO */
+
+    .hero {
+      padding: 120px 0 110px;
+    }
+
+    .hero-grid {
+      display: grid;
+
+      grid-template-columns: 1.15fr .85fr;
+
+      align-items: center;
+
+      gap: 70px;
+    }
+
+    .eyebrow,
+    .section-label {
+      color: var(--secondary);
+
+      font-family: var(--mono);
+
+      font-size: .76rem;
+      font-weight: 700;
+
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+
+      margin: 18px 0 28px;
+
+      color: var(--primary);
+
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: .96;
+      letter-spacing: -.06em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--secondary);
+    }
+
+    .hero-copy {
+      max-width: 760px;
+
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 12px 18px;
+
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+
+      background: var(--surface);
+
+      color: var(--primary);
+
+      font-weight: 750;
+
+      transition:
+        transform .18s ease,
+        background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+    }
+
+    .button.primary {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+
+    /* PROFILE PANEL */
+
+    .profile-panel {
+      overflow: hidden;
+
+      border: 1px solid var(--border);
+      border-radius: 18px;
+
+      background: var(--surface);
+
+      box-shadow:
+        0 22px 60px rgba(18, 52, 86, .08);
+    }
+
+    .panel-head {
+      padding: 16px 20px;
+
+      background: var(--primary);
+      color: #FFFFFF;
+
+      font-family: var(--mono);
+      font-size: .76rem;
+      letter-spacing: .08em;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding: 16px 20px;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-row span {
+      color: var(--text-secondary);
+    }
+
+    .profile-row strong {
+      color: var(--primary);
+      text-align: right;
+    }
+
+    .profile-id {
+      padding: 20px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(222, 240, 18, .13),
+          transparent
+        );
+    }
+
+    .profile-id span {
+      display: block;
+
+      margin-bottom: 6px;
+
+      color: var(--text-secondary);
+
+      font-size: .68rem;
+      letter-spacing: .1em;
+    }
+
+    .profile-id code {
+      color: var(--primary);
+      font-family: var(--mono);
+    }
+
+
+    /* SECTIONS */
+
+    .section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      max-width: 900px;
+
+      margin: 12px 0 18px;
+
+      color: var(--primary);
+
+      font-size: clamp(2.2rem, 5vw, 3.9rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading p {
+      max-width: 780px;
+
+      color: var(--text-secondary);
+    }
+
+
+    /* GRID */
+
+    .grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      background: var(--surface);
+
+      transition:
+        transform .18s ease,
+        border-color .18s ease,
+        background .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card-label {
+      color: var(--secondary);
+
+      font-family: var(--mono);
+
+      font-size: .73rem;
+      font-weight: 700;
+
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 22px 0 10px;
+
+      color: var(--primary);
+
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+
+      color: var(--text-secondary);
+
+      font-size: .94rem;
+    }
+
+
+    /* PROJECTS */
+
+    .projects {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+
+      background: var(--surface);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card ul {
+      margin: 18px 0 0;
+      padding-left: 18px;
+
+      color: var(--text-secondary);
+    }
+
+    .project-card li {
+      margin: 6px 0;
+    }
+
+
+    /* WORKFLOW */
+
+    .workflow-grid {
+      display: grid;
+
+      grid-template-columns: .8fr 1.2fr;
+
+      gap: 70px;
+    }
+
+    .workflow-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .workflow-step {
+      display: grid;
+
+      grid-template-columns: 48px 1fr;
+
+      gap: 18px;
+
+      padding: 18px 0;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workflow-step span {
+      color: var(--secondary);
+
+      font-family: var(--mono);
+      font-size: .75rem;
+    }
+
+    .workflow-step strong {
+      display: block;
+
+      margin-bottom: 3px;
+
+      color: var(--primary);
+    }
+
+    .workflow-step p {
+      margin: 0;
+
+      color: var(--text-secondary);
+    }
+
+
+    /* TECHNOLOGIES */
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+
+      border: 1px solid var(--border);
+      border-radius: 999px;
+
+      background: var(--surface);
+
+      color: var(--primary);
+
+      font-family: var(--mono);
+      font-size: .78rem;
+    }
+
+
+    /* PRINCIPLES */
+
+    .principle-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .principle-row {
+      display: grid;
+
+      grid-template-columns: 180px 1fr;
+
+      gap: 30px;
+
+      padding: 20px 0;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .principle-row strong {
+      color: var(--primary);
+    }
+
+    .principle-row p {
+      margin: 0;
+
+      color: var(--text-secondary);
+    }
+
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 55px 0;
+
+      border-top: 1px solid var(--border);
+
+      color: var(--text-secondary);
+    }
+
+    .footer-grid {
+      display: grid;
+
+      grid-template-columns: 2fr 1fr 1fr;
+
+      gap: 40px;
+    }
+
+    .footer-grid strong {
+      color: var(--primary);
+    }
+
+    .footer-grid a {
+      display: block;
+
+      margin: 7px 0;
+    }
+
+    .footer-grid a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 24px;
+
+      border-top: 1px solid var(--border);
+
+      font-size: .8rem;
+    }
+
+
+    /* ACCESSIBILITY */
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 15px 0;
+      }
+
+      .site-nav {
+        gap: 10px 15px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .principle-row {
+        grid-template-columns: 1fr;
+
+        gap: 5px;
+      }
+
+      .profile-row {
+        flex-direction: column;
+
+        gap: 3px;
+      }
+
+      .profile-row strong {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <a class="skip-link" href="#main-content">
+    Direkt zum Inhalt
+  </a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+
+        <span>
+          <strong>Daniel Enrique Aecherli</strong>
+          <small>Technical Portfolio</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Portfolio Navigation">
+        <a href="#profile">Profil</a>
+        <a href="#projects">Projekte</a>
+        <a href="#workflow">Arbeitsweise</a>
+        <a href="#technology">Technologien</a>
+        <a href="#principles">Prinzipien</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="container hero-grid">
+
+        <div>
+
+          <div class="eyebrow">
+            TECHNICAL SYSTEMS / DIGITAL INFRASTRUCTURE
+          </div>
+
+          <h1>
+            Daniel Enrique
+            <span>Aecherli.</span>
+          </h1>
+
+          <p class="hero-copy">
+            Entwicklung und Dokumentation technischer Systeme
+            mit Schwerpunkt auf klaren Architekturen,
+            deterministischer Verarbeitung, nachvollziehbaren
+            Zuständen und reproduzierbaren technischen Abläufen.
+          </p>
+
+          <div class="actions">
+            <a class="button primary" href="#projects">
+              Projekte
+            </a>
+
+            <a class="button" href="#profile">
+              Profil
+            </a>
+          </div>
+
+        </div>
+
+
+        <aside class="profile-panel">
+
+          <div class="panel-head">
+            PROFESSIONAL PROFILE
+          </div>
+
+          <div class="profile-row">
+            <span>Focus</span>
+            <strong>Technical Systems</strong>
+          </div>
+
+          <div class="profile-row">
+            <span>Infrastructure</span>
+            <strong>Digital / Distributed</strong>
+          </div>
+
+          <div class="profile-row">
+            <span>Development</span>
+            <strong>Software / Web</strong>
+          </div>
+
+          <div class="profile-row">
+            <span>Documentation</span>
+            <strong>Technical</strong>
+          </div>
+
+          <div class="profile-id">
+            <span>PROFILE</span>
+            <code>Daniel Enrique Aecherli</code>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section class="section" id="profile">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            01 / PROFILE
+          </span>
+
+          <h2>
+            Technische Schwerpunkte.
+          </h2>
+
+          <p>
+            Meine Arbeit verbindet Softwareentwicklung,
+            technische Dokumentation, digitale Infrastruktur,
+            Blockchain-Technologien und strukturierte
+            Systemvalidierung.
+          </p>
+
+        </div>
+
+
+        <div class="grid">
+
+          <article class="card">
+            <span class="card-label">Architecture</span>
+
+            <h3>Systemarchitektur</h3>
+
+            <p>
+              Strukturierung modularer Komponenten,
+              Runtime-Konzepte und definierter
+              technischer Schnittstellen.
+            </p>
+          </article>
+
+
+          <article class="card">
+            <span class="card-label">Infrastructure</span>
+
+            <h3>Digitale Infrastruktur</h3>
+
+            <p>
+              Technische Plattformen, Nodes,
+              Systembereiche und kontrollierte
+              Veröffentlichungsprozesse.
+            </p>
+          </article>
+
+
+          <article class="card">
+            <span class="card-label">Documentation</span>
+
+            <h3>Technische Dokumentation</h3>
+
+            <p>
+              Strukturierte Dokumentation,
+              Release Notes, Prüfberichte und
+              nachvollziehbare technische Referenzen.
+            </p>
+          </article>
+
+
+          <article class="card">
+            <span class="card-label">Validation</span>
+
+            <h3>Audit & Validierung</h3>
+
+            <p>
+              Kontrollierte Änderungen,
+              reproduzierbare Prüfungen und
+              nachvollziehbare Systemzustände.
+            </p>
+          </article>
+
+
+          <article class="card">
+            <span class="card-label">Development</span>
+
+            <h3>Developer Tools</h3>
+
+            <p>
+              Entwicklung technischer Hilfsmittel,
+              Automatisierung und wiederverwendbarer
+              Komponenten.
+            </p>
+          </article>
+
+
+          <article class="card">
+            <span class="card-label">Automation</span>
+
+            <h3>PowerShell Workflows</h3>
+
+            <p>
+              Automatisierte Prüf-, Git-,
+              Dokumentations- und
+              Veröffentlichungsabläufe.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="section projects" id="projects">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            02 / PROJECTS
+          </span>
+
+          <h2>
+            Technische Projekte.
+          </h2>
+
+          <p>
+            Auswahl laufender Entwicklungs- und
+            Dokumentationsprojekte.
+          </p>
+
+        </div>
+
+
+        <div class="grid">
+
+          <article class="card project-card">
+            <span class="card-label">Platform</span>
+
+            <h3>CoreCraft Genesis</h3>
+
+            <p>
+              Technisches Web- und Dokumentationsprojekt
+              für Engineering, Infrastruktur und
+              strukturierte technische Ressourcen.
+            </p>
+
+            <ul>
+              <li>Technical Documentation</li>
+              <li>Developer Resources</li>
+              <li>Research</li>
+              <li>System Validation</li>
+            </ul>
+          </article>
+
+
+          <article class="card project-card">
+            <span class="card-label">Runtime</span>
+
+            <h3>EngineCore</h3>
+
+            <p>
+              Konzepte und Komponenten für Runtime,
+              deterministische Verarbeitung und
+              strukturierte Systemzustände.
+            </p>
+
+            <ul>
+              <li>Runtime Layers</li>
+              <li>State Management</li>
+              <li>Validation</li>
+              <li>Recovery</li>
+            </ul>
+          </article>
+
+
+          <article class="card project-card">
+            <span class="card-label">Infrastructure</span>
+
+            <h3>Chain2025</h3>
+
+            <p>
+              Technische Plattform mit Dokumentation,
+              Chronik, Explorer, Ritualen,
+              Engine-Modulen und Viewer.
+            </p>
+
+            <ul>
+              <li>Documentation</li>
+              <li>Chronik</li>
+              <li>Explorer</li>
+              <li>Engine</li>
+            </ul>
+          </article>
+
+
+          <article class="card project-card">
+            <span class="card-label">JavaScript</span>
+
+            <h3>SignalCleanupBundle</h3>
+
+            <p>
+              JavaScript-Paket für Signalnormalisierung,
+              Bereinigung, Konfiguration und
+              technische Validierung.
+            </p>
+
+            <ul>
+              <li>Signal Normalization</li>
+              <li>Signal Cleanup</li>
+              <li>Unit Tests</li>
+              <li>Release Documentation</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- WORKFLOW -->
+
+    <section class="section" id="workflow">
+
+      <div class="container workflow-grid">
+
+        <div>
+
+          <span class="section-label">
+            03 / WORKFLOW
+          </span>
+
+          <h2>
+            Kontrollierter Entwicklungsprozess.
+          </h2>
+
+          <p class="hero-copy">
+            Änderungen werden schrittweise geprüft,
+            eingegrenzt, validiert und erst danach
+            veröffentlicht.
+          </p>
+
+        </div>
+
+
+        <div class="workflow-list">
+
+          <div class="workflow-step">
+            <span>01</span>
+
+            <div>
+              <strong>Ausgangszustand prüfen</strong>
+              <p>Repository, Dateien und Status erfassen.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>02</span>
+
+            <div>
+              <strong>Änderungen eingrenzen</strong>
+              <p>Nur vorgesehene Komponenten bearbeiten.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>03</span>
+
+            <div>
+              <strong>Backup erstellen</strong>
+              <p>Kritische Dateien vor Änderungen sichern.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>04</span>
+
+            <div>
+              <strong>Validieren</strong>
+              <p>Syntax, Struktur und Verhalten prüfen.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>05</span>
+
+            <div>
+              <strong>Diff prüfen</strong>
+              <p>Änderungen vor dem Commit kontrollieren.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>06</span>
+
+            <div>
+              <strong>Gezielt stagen</strong>
+              <p>Nur vorgesehene Dateien aufnehmen.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>07</span>
+
+            <div>
+              <strong>Commit & Push</strong>
+              <p>Änderungen versionieren und veröffentlichen.</p>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <span>08</span>
+
+            <div>
+              <strong>Remote verifizieren</strong>
+              <p>HEAD und Remote-Stand abschließend vergleichen.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+
+    <section class="section projects" id="technology">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            04 / TECHNOLOGY
+          </span>
+
+          <h2>
+            Technologien und Werkzeuge.
+          </h2>
+
+        </div>
+
+
+        <div class="tag-list">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">Git</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Windows</span>
+          <span class="tag">Linux / WSL</span>
+          <span class="tag">Markdown</span>
+          <span class="tag">Geth</span>
+          <span class="tag">Besu</span>
+          <span class="tag">QBFT</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PRINCIPLES -->
+
+    <section class="section" id="principles">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-label">
+            05 / PRINCIPLES
+          </span>
+
+          <h2>
+            Entwicklungsprinzipien.
+          </h2>
+
+        </div>
+
+
+        <div class="principle-list">
+
+          <div class="principle-row">
+            <strong>Determinismus</strong>
+
+            <p>
+              Technische Abläufe sollen unter definierten
+              Bedingungen nachvollziehbare Ergebnisse erzeugen.
+            </p>
+          </div>
+
+          <div class="principle-row">
+            <strong>Modularität</strong>
+
+            <p>
+              Komponenten werden klar getrennt und über
+              definierte Schnittstellen verbunden.
+            </p>
+          </div>
+
+          <div class="principle-row">
+            <strong>Nachvollziehbarkeit</strong>
+
+            <p>
+              Änderungen und Systemzustände werden
+              überprüfbar dokumentiert.
+            </p>
+          </div>
+
+          <div class="principle-row">
+            <strong>Reproduzierbarkeit</strong>
+
+            <p>
+              Prüfungen, Builds und Dokumentation sollen
+              wiederholbare Ergebnisse ermöglichen.
+            </p>
+          </div>
+
+          <div class="principle-row">
+            <strong>Kontrollierte Veröffentlichung</strong>
+
+            <p>
+              Änderungen werden vor und nach der
+              Veröffentlichung technisch verifiziert.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div>
+        <strong>Daniel Enrique Aecherli</strong>
+
+        <p>
+          Technical Systems · Digital Infrastructure · Documentation
+        </p>
+      </div>
+
+      <div>
+        <strong>Portfolio</strong>
+
+        <a href="#profile">Profil</a>
+        <a href="#projects">Projekte</a>
+        <a href="#workflow">Arbeitsweise</a>
+      </div>
+
+      <div>
+        <strong>Technical</strong>
+
+        <a href="#technology">Technologien</a>
+        <a href="#principles">Prinzipien</a>
+        <a href="#top">Top</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      © 2026 Daniel Enrique Aecherli
+    </div>
+
+  </footer>
+
+</body>
+</html>
